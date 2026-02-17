@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - Yathi Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #111;
+}
+
+.logo {
+    color: red;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px;
+    gap: 20px;
+}
+
+.card {
+    background-color: #111;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.qty-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.qty-box button {
+    padding: 5px 10px;
+    background-color: red;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.qty-box span {
+    margin: 0 10px;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    background-color: red;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Order Form Popup */
+.order-form {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #111;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.order-form input, .order-form select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="logo">Yathi Store</div>
+</header>
+
+<h2 style="text-align:center; margin-top:20px;">Electronics Category</h2>
+
+<div class="products">
+
+    <!-- Product 1 -->
+    <div class="card">
+        <img src="https://via.placeholder.com/200x150" alt="Product">
+        <h3>Smart Watch</h3>
+        <p class="price">₹2500</p>
+
+        <div class="qty-box">
+            <button onclick="decreaseQty(0)">-</button>
+            <span id="qty0">1</span>
+            <button onclick="increaseQty(0)">+</button>
+        </div>
+
+        <button onclick="addToCart('Smart Watch',2500,0)">Add to Cart</button>
+        <button onclick="buyNow('Smart Watch',2500,0)">Buy Now</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <img src="https://via.placeholder.com/200x150" alt="Product">
+        <h3>Headphones</h3>
+        <p class="price">₹1500</p>
+
+        <div class="qty-box">
+            <button onclick="decreaseQty(1)">-</button>
+            <span id="qty1">1</span>
+            <button onclick="increaseQty(1)">+</button>
+        </div>
+
+        <button onclick="addToCart('Headphones',1500,1)">Add to Cart</button>
+        <button onclick="buyNow('Headphones',1500,1)">Buy Now</button>
+    </div>
+
+</div>
+
+<!-- Order Form -->
+<div class="order-form" id="orderForm">
+    <h3>Enter Delivery Details</h3>
+    <input type="text" id="custName" placeholder="Your Name">
+    <input type="text" id="custPhone" placeholder="Phone Number">
+    <input type="text" id="custAddress" placeholder="Address">
+
+    <select id="paymentMode">
+        <option value="">Select Payment Mode</option>
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Credit/Debit Card</option>
+    </select>
+
+    <button onclick="confirmOrder()">Confirm Order</button>
+</div>
+
+<script>
+let cart = [];
+let selectedProduct = {};
+let quantities = [1,1];
+
+function increaseQty(index){
+    quantities[index]++;
+    document.getElementById("qty"+index).innerText = quantities[index];
+}
+
+function decreaseQty(index){
+    if(quantities[index] > 1){
+        quantities[index]--;
+        document.getElementById("qty"+index).innerText = quantities[index];
+    }
+}
+
+function addToCart(name, price, index){
+    cart.push({
+        name: name,
+        price: price,
+        qty: quantities[index]
+    });
+    alert("Added to Cart!");
+}
+
+function buyNow(name, price, index){
+    selectedProduct = {
+        name: name,
+        price: price,
+        qty: quantities[index]
+    };
+    document.getElementById("orderForm").style.display = "block";
+}
+
+function confirmOrder(){
+    const name = document.getElementById("custName").value;
+    const phone = document.getElementById("custPhone").value;
+    const address = document.getElementById("custAddress").value;
+    const payment = document.getElementById("paymentMode").value;
+
+    if(name && phone && address && payment){
+        document.getElementById("orderForm").style.display = "none";
+        alert("🎉 Order Confirmed!\n\nProduct: " 
+            + selectedProduct.name + 
+            "\nQuantity: " + selectedProduct.qty +
+            "\nPayment Mode: " + payment);
+    } else {
+        alert("Please fill all details!");
+    }
+}
+</script>
+
+</body>
+</html>

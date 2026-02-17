@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - Yathi Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#000;
+    color:#fff;
+}
+
+header{
+    background:#111;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:red;
+    font-weight:bold;
+    font-size:20px;
+}
+
+a{
+    color:white;
+    text-decoration:none;
+}
+
+.cart-container{
+    padding:40px;
+    min-height:500px;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+button{
+    background:red;
+    border:none;
+    color:white;
+    padding:8px 14px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:darkred;
+}
+
+.total{
+    margin-top:20px;
+    font-size:22px;
+    color:red;
+    font-weight:bold;
+}
+
+.buy-section{
+    text-align:right;
+    margin-top:20px;
+}
+
+.checkout-form{
+    margin-top:30px;
+    display:none;
+    background:#111;
+    padding:25px;
+    border-radius:10px;
+    max-width:400px;
+}
+
+.checkout-form input,
+.checkout-form select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Yathi Store</div>
+<a href="categories.html">⬅ Back to Categories</a>
+</header>
+
+<div class="cart-container">
+
+<h2>Your Cart</h2>
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="cartTable">
+</tbody>
+</table>
+
+<div class="total" id="grandTotal"></div>
+
+<div class="buy-section">
+    <button onclick="showCheckout()">🛍 Buy Now</button>
+</div>
+
+<div class="checkout-form" id="checkoutForm">
+<h3>Customer Details</h3>
+
+<input type="text" id="custName" placeholder="Full Name">
+<input type="tel" id="custPhone" placeholder="Phone Number">
+<input type="text" id="custAddress" placeholder="Address">
+
+<select id="paymentMode">
+<option value="">Select Payment Mode</option>
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Credit Card</option>
+<option>Debit Card</option>
+</select>
+
+<button onclick="confirmOrder()">Confirm Order</button>
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart() {
+    let table = document.getElementById("cartTable");
+    table.innerHTML = "";
+    let grandTotal = 0;
+
+    if(cart.length === 0){
+        table.innerHTML = "<tr><td colspan='5'>Your cart is empty</td></tr>";
+    }
+
+    cart.forEach((item, index) => {
+        let total = item.price * item.quantity;
+        grandTotal += total;
+
+        let row = `
+        <tr>
+            <td>${item.name}</td>
+            <td>₹${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>₹${total}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+        </tr>
+        `;
+        table.innerHTML += row;
+    });
+
+    document.getElementById("grandTotal").innerText =
+        "Grand Total: ₹" + grandTotal;
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function showCheckout() {
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+    document.getElementById("checkoutForm").style.display = "block";
+}
+
+function confirmOrder(){
+    let name = document.getElementById("custName").value;
+    let phone = document.getElementById("custPhone").value;
+    let address = document.getElementById("custAddress").value;
+    let payment = document.getElementById("paymentMode").value;
+
+    if(name === "" || phone === "" || address === "" || payment === ""){
+        alert("Please fill all details!");
+        return;
+    }
+
+    alert("✅ Order Confirmed!\n\nThank you " + name + 
+          "!\nYour order will be delivered soon.");
+
+    localStorage.removeItem("cart");
+    cart = [];
+    displayCart();
+
+    document.getElementById("checkoutForm").style.display = "none";
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

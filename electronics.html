@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electronics - Yathi Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#000;
+    color:#fff;
+}
+
+header{
+    background:#111;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:red;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    width:220px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.price{
+    color:red;
+    font-weight:bold;
+}
+
+.qty-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:10px 0;
+}
+
+.qty-box button{
+    padding:5px 10px;
+    background:red;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.qty-box span{
+    margin:0 10px;
+}
+
+button{
+    padding:8px 15px;
+    margin:5px;
+    background:red;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+/* Cart Section */
+.cart{
+    background:#111;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#111;
+    padding:30px;
+    border-radius:10px;
+    width:300px;
+}
+
+.modal-content input, .modal-content select{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+.close{
+    text-align:right;
+    cursor:pointer;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Yathi Store</div>
+    
+    <div>
+        <a href="cart.html" style="color:white; margin-right:20px;">🛒 Cart</a>
+        <a href="categories.html" style="color:white;">⬅ Back</a>
+    </div>
+
+</header>
+
+<section class="products">
+
+<div class="card">
+<img src="headphone.jpg">
+<h3>Headphones</h3>
+<p class="price">₹1999</p>
+<div class="qty-box">
+<button onclick="decreaseQty(0)">-</button>
+<span id="qty0">1</span>
+<button onclick="increaseQty(0)">+</button>
+</div>
+<button onclick="addToCart('Headphones',1999,0)">Add to Cart</button>
+<button onclick="buyNow('Headphones',1999,0)">Buy Now</button>
+</div>
+
+<div class="card">
+<img src="smartwatch.jpg">
+<h3>Smart Watch</h3>
+<p class="price">₹4999</p>
+<div class="qty-box">
+<button onclick="decreaseQty(1)">-</button>
+<span id="qty1">1</span>
+<button onclick="increaseQty(1)">+</button>
+</div>
+<button onclick="addToCart('Smart Watch',4999,1)">Add to Cart</button>
+<button onclick="buyNow('Smart Watch',4999,1)">Buy Now</button>
+</div>
+
+</section>
+
+
+<!-- BUY NOW MODAL -->
+<div class="modal" id="buyModal">
+<div class="modal-content">
+<div class="close" onclick="closeModal()">X</div>
+<h3>Enter Details</h3>
+
+<input type="text" id="custName" placeholder="Name" required>
+<input type="text" id="custPhone" placeholder="Phone Number" required>
+<input type="text" id="custAddress" placeholder="Address" required>
+
+<select id="paymentMode">
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Credit/Debit Card</option>
+</select>
+
+<button onclick="confirmOrder()">Confirm Order</button>
+</div>
+</div>
+
+<script>
+
+let quantities=[1,1];
+let cart=[];
+let currentProduct="";
+let currentTotal=0;
+
+function increaseQty(i){
+    quantities[i]++;
+    document.getElementById("qty"+i).innerText=quantities[i];
+}
+
+function decreaseQty(i){
+    if(quantities[i]>1){
+        quantities[i]--;
+        document.getElementById("qty"+i).innerText=quantities[i];
+    }
+}
+
+
+function addToCart(name, price, index) {
+    let quantity = quantities[index];
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price,
+        quantity: quantity
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+
+function displayCart(){
+    let list=document.getElementById("cartList");
+    list.innerHTML="";
+    cart.forEach(item=>{
+        let li=document.createElement("li");
+        li.innerText=item;
+        list.appendChild(li);
+    });
+}
+
+function buyNow(name,price,index){
+    currentProduct=name;
+    currentTotal=price*quantities[index];
+    document.getElementById("buyModal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("buyModal").style.display="none";
+}
+
+function confirmOrder(){
+    let name=document.getElementById("custName").value;
+    let phone=document.getElementById("custPhone").value;
+    let address=document.getElementById("custAddress").value;
+    let payment=document.getElementById("paymentMode").value;
+
+    if(name==""||phone==""||address==""){
+        alert("Please fill all details!");
+        return;
+    }
+
+    closeModal();
+
+    alert(
+        "🎉 Order Confirmed!\n\n"+
+        "Product: "+currentProduct+"\n"+
+        "Total: ₹"+currentTotal+"\n"+
+        "Payment: "+payment+"\n\n"+
+        "Thank you, "+name+"!"
+    );
+}
+
+</script>
+
+</body>
+</html>

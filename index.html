@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Yathi Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#000;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    background:#111;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:red;
+    font-weight:bold;
+    font-size:22px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a:hover{
+    color:red;
+}
+
+/* CENTER CONTENT */
+.home{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.home h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.home p{
+    font-size:18px;
+    margin:5px 0;
+    max-width:600px;
+}
+
+/* BUTTON */
+.shop-btn{
+    margin-top:25px;
+    padding:12px 25px;
+    background:red;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.shop-btn:hover{
+    background:darkred;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Yathi Store</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="home">
+    <h1>Welcome to Yathi Online Shopping</h1>
+
+    <p>Discover premium quality products at unbeatable prices.</p>
+    <p>Shop electronics, clothing, footwear, and accessories all in one place.</p>
+    <p>Fast delivery, secure payments, and a seamless shopping experience.</p>
+    <p>Your satisfaction is our priority.</p>
+
+    <a href="login.html">
+        <button class="shop-btn">Start Shopping</button>
+    </a>
+</section>
+
+<footer>
+    © 2026 Yathi Store | Designed for Smart Shopping
+</footer>
+
+</body>
+</html>
